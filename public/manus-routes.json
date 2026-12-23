@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"كيو آر بالعربي"},{"path":"/register","title":"إنشاء حساب"},{"path":"/login","title":"تسجيل الدخول"},{"path":"/create","title":"إنشاء صفحة نشاط"},{"path":"/preview","title":"معاينة النشاط"},{"path":"/p/:slug","title":"صفحة نشاط عامة"}]}
