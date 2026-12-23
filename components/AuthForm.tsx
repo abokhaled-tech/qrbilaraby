@@ -20,7 +20,7 @@ export default function AuthForm({ mode }: { mode: "register" | "login" }) {
     setLoading(false);
     if (result.error) return setMessage(result.error.message);
     if (!result.data.session) return setMessage("تم إنشاء الحساب. فعّل الدخول الفوري من Supabase أو تحقق من بريدك الإلكتروني ثم سجّل الدخول.");
-    window.location.href = "/create";
+    window.location.href = mode === "register" ? "/create" : "/dashboard";
   }
 
   return <main className="simple-page"><form className="simple-card auth-form" onSubmit={submit}><span className="simple-kicker">كيو آر بالعربي</span><h1>{mode === "register" ? "أنشئ حسابك بالبريد" : "تسجيل الدخول"}</h1>{mode === "register" && <label>الاسم الكامل<input autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} required /></label>}<label>البريد الإلكتروني<input autoComplete="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></label><label>كلمة المرور<input autoComplete={mode === "register" ? "new-password" : "current-password"} type="password" minLength={6} value={password} onChange={(event) => setPassword(event.target.value)} required /></label>{message && <p className="auth-message">{message}</p>}<button className="button button-primary" disabled={loading}>{loading ? "جارٍ التنفيذ..." : mode === "register" ? "إنشاء الحساب والبدء" : "دخول وإنشاء صفحتي"}</button><Link className="auth-switch" href={mode === "register" ? "/login" : "/register"}>{mode === "register" ? "لديك حساب؟ تسجيل الدخول" : "ليس لديك حساب؟ إنشاء حساب"}</Link><Link className="auth-home" href="/">العودة للرئيسية</Link></form></main>;
