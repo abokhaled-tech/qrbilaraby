@@ -13,6 +13,7 @@ type BusinessPageData = {
   logo_url: string | null;
   phone: string | null;
   whatsapp: string | null;
+  address: string | null;
   maps_url: string | null;
   theme_color: string;
   business_links: Array<{ id: string; title: string; url: string; sort_order: number; is_active: boolean }>;
@@ -20,14 +21,14 @@ type BusinessPageData = {
 
 async function getBusiness(slug: string) {
   const supabase = await createClient();
-  const { data } = await supabase.from("businesses").select("*, business_links(*)").eq("slug", slug).eq("is_active", true).maybeSingle();
+  const { data } = await supabase.from("businesses").select("id, name, slug, description, logo_url, phone, whatsapp, address, maps_url, theme_color, business_links(id, title, url, sort_order, is_active)").eq("slug", slug).eq("is_active", true).maybeSingle();
   return data as BusinessPageData | null;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const business = await getBusiness(slug);
-  return { title: business?.name || "النشاط غير موجود", description: business?.description || "صفحة نشاط تجاري عبر كيو آر بالعربي" };
+  return { title: business?.name || "النشاط غير موجود", description: business?.description || "صفحة نشاط تجاري عبر كيو آر بالعربي", openGraph: business ? { title: business.name, description: business.description || "صفحة نشاط تجاري عبر كيو آر بالعربي", images: business.logo_url ? [business.logo_url] : undefined } : undefined };
 }
 
 export default async function BusinessPage({ params }: PageProps) {
@@ -52,6 +53,7 @@ export default async function BusinessPage({ params }: PageProps) {
           <div className="preview-link-list">
             {links.map((link) => <a key={link.id} href={link.url} target="_blank" rel="noreferrer">{link.title}<b>↗</b></a>)}
             {business.maps_url && <a href={business.maps_url} target="_blank" rel="noreferrer">موقع النشاط على الخريطة<b>↗</b></a>}
+            {business.address && <div className="preview-address">📍 {business.address}</div>}
           </div>
           <PermanentQr url={`${process.env.NEXT_PUBLIC_APP_URL || "https://qr.abokhaled.tech"}/p/${business.slug}`} name={business.name} />
           <div className="preview-footer-note">أنشئت بواسطة <Link href="/">كيو آر بالعربي</Link></div>

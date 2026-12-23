@@ -219,3 +219,5 @@ details p { color:var(--muted); font-size:12px; line-height:2; max-width:700px; 
 .toggle-label input { accent-color:var(--teal); }
 .editor-message { margin:0; color:#8ff5df; font-size:11px; }
 @media (max-width:680px) { .dashboard-header { min-height:74px; } .dashboard-email { display:none; } .dashboard-header-actions { gap:10px; } .dashboard-content { padding-top:38px; } .dashboard-intro { align-items:stretch; flex-direction:column; } .dashboard-stat { width:100%; } .editor-card-head { align-items:flex-start; padding:20px; } .editor-form { padding:20px; } .editor-fields { grid-template-columns:1fr; } .editor-link-row { grid-template-columns:1fr; gap:5px; } .editor-options { align-items:flex-start; flex-direction:column; } .empty-dashboard { padding:35px 22px; } }
+
+.preview-address { margin-top:12px; padding:10px 12px; border-radius:9px; color:#718095; background:#f5f8f9; font-size:10px; line-height:1.8; text-align:right; }

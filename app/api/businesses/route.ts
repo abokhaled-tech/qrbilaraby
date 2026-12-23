@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 
+const httpUrl = z.string().url().refine((value) => /^https?:\/\//i.test(value), "يجب أن يبدأ الرابط بـ http أو https");
+
 const businessSchema = z.object({
   name: z.string().trim().min(2).max(120),
   slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
@@ -9,10 +11,10 @@ const businessSchema = z.object({
   phone: z.string().trim().max(30).optional().or(z.literal("")),
   whatsapp: z.string().trim().max(30).regex(/^\d*$/).optional().or(z.literal("")),
   address: z.string().trim().max(200).optional().or(z.literal("")),
-  maps_url: z.string().url().optional().or(z.literal("")),
-  logo_url: z.string().url().optional().or(z.literal("")),
+  maps_url: httpUrl.optional().or(z.literal("")),
+  logo_url: httpUrl.optional().or(z.literal("")),
   theme_color: z.string().regex(/^#[0-9A-Fa-f]{6}$/).default("#0f766e"),
-  links: z.array(z.object({ title: z.string().min(1).max(80), platform: z.string().max(40).optional(), url: z.string().url() })).max(10).default([]),
+  links: z.array(z.object({ title: z.string().min(1).max(80), platform: z.string().max(40).optional(), url: httpUrl })).max(10).default([]),
 });
 
 export async function POST(request: Request) {
