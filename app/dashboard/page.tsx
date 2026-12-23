@@ -12,7 +12,7 @@ export default async function DashboardPage() {
 
   const { data } = await supabase
     .from("businesses")
-    .select("id, name, slug, description, logo_url, phone, whatsapp, address, maps_url, theme_color, is_active, business_links(id, title, platform, url, sort_order, is_active)")
+    .select("id, name, slug, description, logo_url, phone, whatsapp, address, maps_url, theme_color, is_active, business_links(id, title, platform, url, sort_order, is_active), business_products(id, name, description, price, image_url, sort_order, is_active)")
     .eq("owner_id", user.id)
     .order("created_at", { ascending: false });
 

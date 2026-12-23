@@ -21,6 +21,12 @@ export type Database = {
         Update: { title?: string; platform?: string | null; url?: string; sort_order?: number; is_active?: boolean };
         Relationships: [];
       };
+      business_products: {
+        Row: { id: string; business_id: string; name: string; description: string | null; price: number | null; image_url: string | null; sort_order: number; is_active: boolean; created_at: string };
+        Insert: { business_id: string; name: string; description?: string | null; price?: number | null; image_url?: string | null; sort_order?: number; is_active?: boolean };
+        Update: { name?: string; description?: string | null; price?: number | null; image_url?: string | null; sort_order?: number; is_active?: boolean };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
